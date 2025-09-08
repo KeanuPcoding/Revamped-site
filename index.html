@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenTree Technologies</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <div class="logo">GreenTree Technologies</div>
+  <div class="nav-toggle" onclick="document.querySelector('nav ul').classList.toggle('show')">☰</div>
+  <nav>
+    <ul>
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="contact.html" class="btn-meeting">Book a Meeting</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+  <h1>IT and Business Consulting Services For Your Business</h1>
+  <p>20+ Years in IT and Business Consulting have taught me this:</p>
+  <p>Work SMARTER, not HARDER. Keep your balance, don't spend your health to gain wealth.</p>
+  <div>
+    <button class="btn">Contact Us</button>
+    <button class="btn">Learn More</button>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="content-section">
+  <img src="logo1.png" alt="Logo">
+  <h2>About GreenTree Technologies</h2>
+  <p>Kenny Steyn established GreenTree Technologies in 2007 to solve IT and business problems. Kenny focuses on addressing business challenges first, reducing unnecessary expenses, and optimizing IT investments for maximum impact.</p>
+  <p>Kenny is an ordinary guy with an extraordinary way of thinking. After meeting him, you will feel energized, encouraged, and ready to tackle impossible situations.</p>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="content-section">
+  <h2>What We Offer</h2>
+  <div class="card-container">
+    <div class="card" id="business-development">
+      <h3>Business Development</h3>
+      <p>Accelerate growth with customized strategies to take your business to the next level.</p>
+    </div>
+    <div class="card" id="cybersecurity">
+      <h3>Cybersecurity</h3>
+      <p>Protect your business from cyber threats with tailored security solutions.</p>
+    </div>
+    <div class="card" id="project-management">
+      <h3>Project Management</h3>
+      <p>Ensure successful execution of projects with expert project management services.</p>
+    </div>
+    <div class="card" id="business-analysis">
+      <h3>Business Analysis</h3>
+      <p>Gain accurate insights to make informed business decisions.</p>
+    </div>
+    <div class="card" id="business-process-analysis">
+      <h3>Business Process Analysis</h3>
+      <p>Optimize processes to eliminate inefficiencies and maximize success.</p>
+    </div>
+    <div class="card" id="business-rescue">
+      <h3>Business Rescue</h3>
+      <p>Overcome financial and operational challenges to get your business back on track.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Clients Section -->
+<section id="clients" class="content-section">
+  <h2>Client Testimonials</h2>
+  <div class="card-container">
+    <div class="card">
+      <p>"Kenny's insights completely transformed our business. Highly recommend!"</p>
+      <span>- LinkedIn Recommendation</span>
+    </div>
+    <div class="card">
+      <p>"Professional, knowledgeable, and always solutions-oriented."</p>
+      <span>- Client</span>
+    </div>
+  </div>
+  <p>See more LinkedIn recommendations by clicking the LinkedIn icon.</p>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="content-section">
+  <h2>Book a Consultation</h2>
+  <form class="contact-form">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Book</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 GreenTree Technologies | IT and Business Consulting Services For Your Business</p>
+</footer>
+
+<!-- JS for scroll active link & section fade-in -->
+<script>
+  // Active link highlighting
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll("nav a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80;
+      const sectionHeight = section.clientHeight;
+      if(scrollY >= sectionTop && scrollY < sectionTop + sectionHeight){
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if(link.getAttribute("href") === `#${current}`){
+        link.classList.add("active");
+      }
+    });
+  });
+
+  // Fade-in sections on scroll
+  const allSections = document.querySelectorAll(".content-section, .hero");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  allSections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
